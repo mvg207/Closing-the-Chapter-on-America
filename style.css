@@ -1,0 +1,64 @@
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:400;font-display:swap;src:url(fonts/source-code-pro-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-weight:600;font-display:swap;src:url(fonts/source-code-pro-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --ink:#121a22;          /* title on the sky */
+  --dusk:14,21,28;        /* veil over the video (r,g,b) */
+  --text:#eef1f3;
+  --soft:#c9d1d6;
+  --glow:#f3e2b0;         /* "Chapters" heading */
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --mono:"Source Code Pro",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#1a1f23;color:var(--text);font-family:var(--mono);font-size:16px;line-height:1.72;
+  letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:#fff;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.label{font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+
+/* ================= HOME ================= */
+.bg,.bg video,.bg img,.veil{position:fixed;inset:0;width:100%;height:100%}
+.bg video,.bg img{object-fit:cover}
+.veil{background:rgb(var(--dusk));opacity:0;pointer-events:none}
+.home main{position:relative}
+
+/* title screen */
+.title{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(3rem,6.7vw,6rem) clamp(1.75rem,7.8vw,7rem) clamp(2rem,3.9vw,3.5rem)}
+.title h1{margin:0;font-family:var(--serif);font-weight:600;color:var(--ink);
+  font-size:clamp(3.5rem,7.2vw,6.5rem);line-height:.94;letter-spacing:-.01em;max-width:5.4em}
+.title .by{margin:1.75rem 0 0;font-size:14px;color:var(--ink)}
+.title .cue{margin:0;color:#fff}
+
+/* introduction + chapters */
+.intro{width:min(600px,100% - 3.5rem);margin:0 auto;padding:120px 0;display:flex;flex-direction:column;gap:28px}
+.intro p{margin:0}
+.chapters{margin-top:56px;display:flex;flex-direction:column;gap:28px}
+.chapters h2{margin:0;text-align:center;font-family:var(--serif);font-weight:600;font-size:48px;line-height:.96;
+  letter-spacing:-.58px;color:var(--glow)}
+.chapters ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.chapters a{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px;text-align:center}
+.chapters .label{color:var(--soft)}
+.chapters b{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase}
+
+/* phones and upright screens: the flag fills the sky, so the title moves to the bottom in white */
+@media (max-width:700px),(max-aspect-ratio:1/1){
+  .title{justify-content:flex-end;gap:44px;padding:24px 28px 40px;position:relative}
+  .title::before{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;
+    background:linear-gradient(rgba(var(--dusk),0),rgba(var(--dusk),.8))}
+  .title > *{position:relative}
+  .title h1{color:#fff;font-size:clamp(2.9rem,14.8vw,4.5rem);line-height:.96}
+  .title .by{margin-top:20px;font-size:13px;color:#e3e8ec}
+  .title .cue{color:var(--soft)}
+  .intro{padding:88px 0 96px}
+  .chapters ul{gap:8px}
+  .chapters b{font-size:26px}
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
