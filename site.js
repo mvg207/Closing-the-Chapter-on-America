@@ -55,6 +55,7 @@
   /* ---------- chapter pages: carousel of recreated posts ---------- */
   [].forEach.call(document.querySelectorAll('.carousel'), function(c){
     var slides = [].slice.call(c.querySelectorAll('.slide')), prev = c.querySelector('.prev'), next = c.querySelector('.next'), count = c.querySelector('.count'), i = 0;
+    if(!prev || !next) return;                        // a single post needs no controls
     function show(n){
       i = Math.max(0, Math.min(slides.length - 1, n));
       slides.forEach(function(s, k){ s.hidden = k !== i; });
