@@ -154,3 +154,4 @@ body.chapter{background-color:#15202b;
 /* body text that follows a clip: plain, with only the last line glowing */
 .coda p + p{margin-top:28px}
 .coda p.plain{color:inherit;text-shadow:none;animation:none}
+.wei .story h2{color:#2f62e8}   /* cobalt blue, lifted slightly to read on the dark page */
