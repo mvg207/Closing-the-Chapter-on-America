@@ -148,3 +148,4 @@ body.chapter{background-color:#15202b;
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wei .story h1 .name{color:#ff5a4d}   /* red from the Chinese flag, lightened to read on the dark page */
 .wei .story h1 .age{color:#ffd84a}   /* the flag's yellow */
+.lev .story h2{color:#ff5a4d}   /* red from the Russian flag, lightened to read on the dark page */
