@@ -107,4 +107,19 @@ body.chapter{background-color:#15202b;
 .clip .play:hover{transform:scale(1.06);background:rgba(14,21,28,.55)}
 .clip.playing .play{opacity:0;pointer-events:none}
 
+/* ---- Chapter II: Lev ---- */
+.lev .story h1 .name{color:#fff}
+.lev .story h1 .age{color:#7fa8ff}   /* blue from the Russian flag, lightened to read on the dark page */
+/* a word that turns into its translation when clicked */
+.story .reveal{font:inherit;letter-spacing:inherit;color:#b4d8f7;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  border-bottom:1px dotted rgba(180,216,247,.7);text-shadow:0 0 10px rgba(125,185,255,.45);transition:opacity .28s ease}
+.story .reveal:hover{border-bottom-style:solid}
+.story .reveal.swap{opacity:0}
+/* next chapter, lower right, on pages that end without a clip */
+.onward{display:flex;justify-content:flex-end;padding:0 clamp(1.25rem,4.5vw,4rem) clamp(1.5rem,5vh,3.5rem)}
+.onward .next{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px;text-align:center}
+.onward .next .label{color:var(--soft)}
+.onward .next b{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.1;letter-spacing:.03em;text-transform:uppercase}
+@media (max-width:700px),(max-aspect-ratio:1/1){.onward .next b{font-size:26px}}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -34,3 +34,19 @@
   v.addEventListener('ended', function(){ state(''); v.currentTime = 0; });      // back to the blurred still
   b.addEventListener('focus', function(){ var c = document.querySelector('.curtain'); scrollTo(0, c.offsetTop + c.offsetHeight); });   // keyboard: bring it into view
 })();
+
+(function(){
+  /* ---------- chapter pages: a word that turns into its translation on click ---------- */
+  [].forEach.call(document.querySelectorAll('.reveal'), function(b){
+    b.addEventListener('click', function(){
+      var toEn = b.textContent === b.dataset.ru;
+      b.classList.add('swap');
+      setTimeout(function(){
+        b.textContent = toEn ? b.dataset.en : b.dataset.ru;
+        b.lang = toEn ? 'en' : 'ru';
+        b.title = toEn ? 'Click for the original' : 'Click to translate';
+        b.classList.remove('swap');
+      }, 280);
+    });
+  });
+})();
