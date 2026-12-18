@@ -32,5 +32,5 @@
   b.addEventListener('click', function(){ v.play().then(function(){ state('playing'); }).catch(function(){ v.controls = true; state('paused'); }); });
   v.addEventListener('click', function(){ if(v.paused) b.click(); else { v.pause(); state('paused'); } });
   v.addEventListener('ended', function(){ state(''); v.currentTime = 0; });      // back to the blurred still
-  b.addEventListener('focus', function(){ scrollTo(0, document.documentElement.scrollHeight); });   // keyboard: bring it into view
+  b.addEventListener('focus', function(){ var c = document.querySelector('.curtain'); scrollTo(0, c.offsetTop + c.offsetHeight); });   // keyboard: bring it into view
 })();
