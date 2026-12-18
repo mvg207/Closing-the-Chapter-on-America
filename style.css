@@ -69,7 +69,7 @@ body.chapter{background-color:#15202b;
 .story .post img{width:100%;height:auto}
 .story h1{margin:36px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(3rem,9vw,4.5rem);line-height:.94;letter-spacing:-.01em;color:#fff}
 .story h1 .name{color:#ff9933}   /* saffron, from the Indian flag */
-.story h1 .age{color:#4fc36b}    /* the flag's green, lightened to read on the dark page */
+.story h1 .age{color:#4fc36b;font-size:.42em;font-weight:500;letter-spacing:.01em}    /* the flag's green, lightened to read on the dark page */
 .story h2{margin:-8px 0 8px;font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.05;letter-spacing:-.01em;color:var(--glow)}
 
 /* The story is a curtain: it scrolls up and away to uncover a full-screen clip pinned behind it.
