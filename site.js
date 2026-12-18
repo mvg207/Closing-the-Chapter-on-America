@@ -50,3 +50,23 @@
     });
   });
 })();
+
+(function(){
+  /* ---------- chapter pages: carousel of recreated posts ---------- */
+  [].forEach.call(document.querySelectorAll('.carousel'), function(c){
+    var slides = [].slice.call(c.querySelectorAll('.slide')), prev = c.querySelector('.prev'), next = c.querySelector('.next'), count = c.querySelector('.count'), i = 0;
+    function show(n){
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach(function(s, k){ s.hidden = k !== i; });
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      count.textContent = (i + 1) + ' / ' + slides.length;
+    }
+    prev.addEventListener('click', function(){ show(i - 1); });
+    next.addEventListener('click', function(){ show(i + 1); });
+    c.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft') show(i - 1); if(e.key === 'ArrowRight') show(i + 1); });
+    var x0 = null;                                     // swipe on a phone
+    c.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    c.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); });
+    show(0);
+  });
+})();

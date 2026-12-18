@@ -1,3 +1,4 @@
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Code Pro";font-weight:400;font-display:swap;src:url(fonts/source-code-pro-latin-400-normal.woff2) format("woff2")}
@@ -106,6 +107,28 @@ body.chapter{background-color:#15202b;
   transition:opacity .4s ease,transform .25s ease,background .25s ease}
 .clip .play:hover{transform:scale(1.06);background:rgba(14,21,28,.55)}
 .clip.playing .play{opacity:0;pointer-events:none}
+
+/* ---- carousel of recreated posts ---- */
+.story .carousel{margin:10px 0 10px;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+.carousel .slides{list-style:none;margin:0;padding:0;display:grid}
+.carousel .slide{grid-area:1/1;display:flex;flex-direction:column;gap:18px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  background:rgba(255,255,255,.04);transition:opacity .3s ease}
+.carousel .slide[hidden]{display:flex;visibility:hidden;opacity:0;pointer-events:none}   /* stay in the grid so every card is the height of the tallest */
+.carousel header{display:flex;align-items:center;gap:12px;color:#8b98a5;font-size:16px;line-height:1}
+.carousel .redact{display:inline-block;border-radius:6px;background:rgba(160,174,190,.5);filter:blur(5px)}
+.carousel .redact.avatar{width:42px;height:42px;border-radius:50%;background:#e9d9a0;flex:none}
+.carousel .redact.handle{width:112px;height:13px;margin-right:-8px}
+.carousel .redact.name{width:7.2em;height:.8em;vertical-align:-.02em;margin:0 .1em}
+.carousel .slide p{margin:0;max-width:none;color:#fff;font-size:17.5px;line-height:1.47}
+.carousel footer{display:flex;gap:22px;margin-top:auto;color:#8b98a5;font-size:14.5px}
+.carousel .controls{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:14px;color:#8b98a5;font-size:14.5px}
+.carousel .controls button{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:none;color:#fff;cursor:pointer;
+  transition:background .2s ease,opacity .2s ease}
+.carousel .controls button:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.carousel .controls button:disabled{opacity:.3;cursor:default}
+.carousel .count{min-width:3.2em;text-align:center}
+.carousel figcaption{margin-top:14px;color:#8b98a5;font-size:14px;line-height:1.4}
+@media (max-width:520px){.carousel .slide{padding:18px 18px 16px}.carousel .slide p{font-size:16.5px}}
 
 /* ---- Chapter II: Lev ---- */
 .lev .story h1 .name{color:#fff}
