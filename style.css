@@ -155,3 +155,11 @@ body.chapter{background-color:#15202b;
 .coda p + p{margin-top:28px}
 .coda p.plain{color:inherit;text-shadow:none;animation:none}
 .wei .story h2{color:#2f62e8}   /* cobalt blue, lifted slightly to read on the dark page */
+/* a portrait clip keeps its own shape */
+.clip.tall video{width:min(100vw,100vh*720/1280);width:min(100vw,100svh*720/1280);aspect-ratio:720/1280;object-fit:contain}
+/* a chapter that opens on its clip: the story rises over it, from nothing to the page colour */
+.rise{position:relative;z-index:1;pointer-events:none;background-color:#15202b;background-image:inherit;padding-top:100vh;padding-top:100svh;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 100vh,rgba(0,0,0,.14) 114vh,rgba(0,0,0,.45) 132vh,rgba(0,0,0,.8) 152vh,#000 170vh);
+  mask-image:linear-gradient(to bottom,transparent 0,transparent 100vh,rgba(0,0,0,.14) 114vh,rgba(0,0,0,.45) 132vh,rgba(0,0,0,.8) 152vh,#000 170vh)}
+.rise > *{pointer-events:auto}
+.rise .story{padding-top:calc(70vh + 88px)}
