@@ -23,3 +23,25 @@
   addEventListener('resize', paint);
   paint();
 })();
+
+(function(){
+  /* ---------- chapter pages: clips play silently while on screen ---------- */
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.clip'), function(fig){
+    var v = fig.querySelector('video'), b = fig.querySelector('.sound');
+    if(!v) return;
+    if(still || !('IntersectionObserver' in window)){ v.controls = true; return; }   // no autoplay: plain player
+    new IntersectionObserver(function(e){
+      if(e[0].isIntersecting) v.play().catch(function(){ v.controls = true; if(b) b.hidden = true; });
+      else v.pause();
+    }, {threshold:.35}).observe(fig);
+    if(!b) return;
+    b.hidden = false;
+    b.addEventListener('click', function(){
+      v.muted = !v.muted;
+      b.textContent = v.muted ? 'Sound off' : 'Sound on';
+      b.setAttribute('aria-pressed', String(!v.muted));
+      if(v.paused) v.play().catch(function(){});
+    });
+  });
+})();
