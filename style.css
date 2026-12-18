@@ -84,6 +84,11 @@ body.chapter{background-color:#15202b;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.14) 14vh,rgba(0,0,0,.45) 32vh,rgba(0,0,0,.8) 52vh,#000 70vh);
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.14) 14vh,rgba(0,0,0,.45) 32vh,rgba(0,0,0,.8) 52vh,#000 70vh)}
 .coda p{width:min(600px,100% - 3.5rem);margin:0 auto}
+/* the closing line: pale blue with a soft glow that slowly dims and returns */
+.coda p{color:#b4d8f7;text-shadow:0 0 10px rgba(125,185,255,.55),0 0 30px rgba(90,155,255,.38),0 0 64px rgba(70,130,240,.22);
+  animation:ember 7s ease-in-out infinite}
+@keyframes ember{50%{color:#9cc6ec;text-shadow:0 0 8px rgba(125,185,255,.3),0 0 22px rgba(90,155,255,.18),0 0 48px rgba(70,130,240,.08)}}
+@media (prefers-reduced-motion:reduce){.coda p{animation:none}}
 /* next chapter, lower right: same lettering as the chapter links on the home page */
 .coda .next{position:absolute;right:clamp(1.25rem,4.5vw,4rem);bottom:clamp(1.5rem,5vh,3.5rem);
   display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px;text-align:center}
