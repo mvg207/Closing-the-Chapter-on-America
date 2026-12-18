@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Amit, 35 – Closing the Chapter on America</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="chapter">
+<div class="curtain">
 <main class="story">
 <!-- Chapter I: Amit. Styled to match the home page introduction. -->
 <p class="post"><img src="media/amit-post.png?v=2" width="600" height="217" alt="A recreated social media post from the account amsallingerx, reading: People sympathize with me in person, but I wonder what they really think about H-1B. Caption: Recreated from a social media post. The username has been changed."></p>
@@ -22,11 +23,14 @@
 <p>So instead of returning to New York after his seasonal visit to London, he went to Lisbon for the first time, then to an island near Athens that doesn’t have a zip code, where a house eight minutes from the beach costs €150,000.</p>
 <p>Greece grants residence permits to people who buy property, though at prices well above affordable housing, and Portugal has a visa for remote workers. Both cost less to live in than New York. But is it really New York or nowhere?</p>
 <p>Because nowhere looks good.</p>
-<figure class="clip">
-<video src="media/amit-island.mp4" poster="media/amit-island.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="A whitewashed column at the water's edge at sunset, with a ladder into the sea, a ferry crossing the bay and hills on the far shore."></video>
-<button class="label sound" type="button" aria-pressed="false" hidden>Sound off</button>
-</figure>
 </main>
-<script src="site.js?v=2"></script>
+</div>
+<!-- Revealed as the story scrolls away: fills the screen, blurred until Play is pressed. -->
+<section class="clip" aria-label="Video">
+<img class="haze" src="media/amit-island.jpg" alt="">
+<video src="media/amit-island.mp4" poster="media/amit-island.jpg" width="720" height="720" playsinline preload="metadata" aria-label="A whitewashed column at the water's edge at sunset, with a ladder into the sea, a ferry crossing the bay and hills on the far shore."></video>
+<button class="play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+</section>
+<script src="site.js?v=3"></script>
 </body>
 </html>
