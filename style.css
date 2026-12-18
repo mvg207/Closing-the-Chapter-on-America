@@ -76,11 +76,11 @@ body.chapter{background-color:#15202b;
    Its lower edge dissolves, so the page melts into the blurred picture with no line between them. */
 .curtain,.coda{position:relative;z-index:1;pointer-events:none;background-color:#15202b;background-image:inherit}
 .curtain > *,.coda > *{pointer-events:auto}
-.curtain{padding-bottom:70vh;margin-bottom:100vh;margin-bottom:100svh;
+.curtain{padding-bottom:70vh;margin-bottom:130vh;margin-bottom:130svh;
   -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 70vh),rgba(0,0,0,.8) calc(100% - 52vh),rgba(0,0,0,.45) calc(100% - 32vh),rgba(0,0,0,.14) calc(100% - 14vh),transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 70vh),rgba(0,0,0,.8) calc(100% - 52vh),rgba(0,0,0,.45) calc(100% - 32vh),rgba(0,0,0,.14) calc(100% - 14vh),transparent 100%)}
 /* the closing line rises over the clip the same way, from nothing to the page colour */
-.coda{padding:70vh 0 62vh;
+.coda{padding:108vh 0 50vh;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.14) 14vh,rgba(0,0,0,.45) 32vh,rgba(0,0,0,.8) 52vh,#000 70vh);
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.14) 14vh,rgba(0,0,0,.45) 32vh,rgba(0,0,0,.8) 52vh,#000 70vh)}
 .coda p{width:min(600px,100% - 3.5rem);margin:0 auto}
